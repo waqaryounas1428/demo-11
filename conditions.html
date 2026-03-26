@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body onload="OnLoad()">
+  <div class="container mt-3">
+    <div class="row">
+      <div class="col-4">
+        <div class="card">
+          <div class="card-header bg-success text-white">
+            <b>User Profile</b>
+          </div>
+          <div class="card-body">
+            <input type="text" placeholder="Enter Name" class="form-control mb-2" id="name">
+            <input type="text" placeholder="Enter Email" class="form-control mb-2" id="email">
+            <input type="text" placeholder="Enter Contact No." class="form-control mb-2" id="contact">
+            <input type="text" placeholder="Enter Address" class="form-control mb-2" id="address">
+            <button class="btn btn-success" onclick="OnSubmit()">Submit</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-8">
+        <div class="row" id="card-container">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let profiles = [
+      {'Name':'Ali','Email':'ali@gmail.com','Contact':'0300-0000000','Address':'Lahore'},
+      {'Name':'Ahmad','Email':'ahmad@gmail.com','Contact':'0300-0000000','Address':'Karachi'},
+      {'Name':'Nauman','Email':'nauman@gmail.com','Contact':'0300-0000000','Address':'Islamabad'}
+    ];
+
+    function OnLoad(){
+      for(let i = 0; i < profiles.length; i++){
+        let eltCard = document.querySelector('#card-container');
+        eltCard.innerHTML += `<div class="col-sm-12 col-md-6 col-lg-4">
+            <div class="card mt-3">
+              <div class="card-header bg-warning text-white d-flex justify-content-between align-items-center">
+                <b>Profile</b>
+                <a href="#" class="text-white" onclick="Delete(${i})"><i class="fa-solid fa-trash"></i></a>
+              </div>
+              <div class="card-body">
+                <b id="index" class = "d-none">${i}</b>
+                <b>Name: </b> <span>${profiles[i].Name}</span> <br>
+                <b>Email: </b> <span>${profiles[i].Email}</span> <br>
+                <b>Contact No: </b> <span>${profiles[i].Contact}</span> <br>
+                <b>Address: </b> <span>${profiles[i].Address}</span> <br>
+              </div>
+            </div>`
+      }
+    }
+
+    function OnSubmit(){
+      let eltName = document.getElementById('name');
+      let eltEmail = document.getElementById('email');
+      let eltContact = document.getElementById('contact');
+      let eltAddress = document.getElementById('address');
+      let newProfile = {'Name':eltName.value,'Email':eltEmail.value,'Contact':eltContact.value,'Address':eltAddress.value}
+      profiles.push(newProfile);
+      let eltCard = document.querySelector('#card-container');
+      eltCard.innerHTML = '';
+      OnLoad();
+      ResetControls();
+      console.log(profiles);
+    }
+
+    function ResetControls(){
+      let eltName = document.getElementById('name');
+      let eltEmail = document.getElementById('email');
+      let eltContact = document.getElementById('contact');
+      let eltAddress = document.getElementById('address');
+
+      eltName.value = '';
+      eltEmail.value = '';
+      eltAddress.value = '';
+      eltContact.value = '';
+    }
+
+    function Delete(index){
+      profiles.splice(index,1);
+      let eltCard = document.querySelector('#card-container');
+      eltCard.innerHTML = '';
+      onload();
+    }
+  </script>
+</body>
+</html>
